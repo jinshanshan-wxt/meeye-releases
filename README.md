@@ -43,6 +43,15 @@
 | v2rayNG | `v2rayng`（包内原版） | 主图标仍是包里原来的白底 V。补上 `com.v2ray.ang` 和 `com.v2ray.ang.fdroid` 的新 Activity `ui.main.MainActivity`，并在图标列表里登记 |
 | v2rayNG 官方 logo | `v2rayng_new` | 备选，官方 logo 形状不变、按包内原版的视觉中心居中，没有绑定组件 |
 | Droid-ify 新版 | `droid_ify_alt` | 备选，包里原来的 `droid_ify` 不动，没有绑定组件 |
+| Flare | `flare` | 新增（`dev.dimension.flare`）。照 iOS 版 AppIcon_white：白底、官方火焰图案 |
+| Flare 黄色 | `flare_yellow` | 备选，照 iOS 版 AppIcon_yellow，没有绑定组件 |
+| 传感屏蔽 Sensor Blocker | `sensor_blocker` | 新增（`com.wusper.sensorblocker`）。重新设计：深色底、白色感应波纹加斜杠 |
+| 传感屏蔽白底版 | `sensor_blocker_b` | 备选，白底深色图案（斜杠同色），没有绑定组件 |
+| 滴滴 | `didi` | 原位替换：沿用包里原图（形状、位置、光影不变），只换成官方配色：白底橙色图案。原来的留作 `didi_old`，没有绑定组件 |
+| Speedtest | `speedtest` | 原位替换：沿用包里原图，只换成官方深蓝底、白色仪表盘。原来的留作 `speedtest_old`，没有绑定组件 |
+| YouTube | `youtube` | 原位替换：白底官方红色播放键。原来的留作 `youtube_old`，没有绑定组件 |
+| YouTube Music | `google_youtube_music` | 原位替换：白底官方红色唱片。原来的留作 `google_youtube_music_old`，没有绑定组件 |
+| X / Grok / Grok Bot | `x_twitter`、`grok`、`grok_bot` | 三个统一成同一种黑底和同一种图案颜色 |
 | 崩坏：星穹铁道 | （不动） | 继续用包内原来的 `benghuai_huoche` |
 
 原神旧图标 `genshin_impact` 还在，只是官方客户端不再指向它。

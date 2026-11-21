@@ -25,5 +25,13 @@
         <item drawable="droid_ify_alt" />
         <item drawable="chatgpt_old" />
         <item drawable="shenmezhidemai_old" />
+        <item drawable="flare" />
+        <item drawable="flare_yellow" />
+        <item drawable="sensor_blocker" />
+        <item drawable="sensor_blocker_b" />
+        <item drawable="didi_old" />
+        <item drawable="speedtest_old" />
+        <item drawable="youtube_old" />
+        <item drawable="google_youtube_music_old" />
         <item drawable="google_gemini_old" />
-        <!-- replaced in place (same drawable names): disney_plus, meituan, chatgpt, shenmezhidemai, samsung_expert_raw, nothing_x, resplash, tiktok, google_gemini (old copy kept as google_gemini_old). HSR benghuai_huoche is untouched (pack original); old genshin_impact is KEPT unchanged as an alternate -->
+        <!-- replaced in place (same drawable names): disney_plus, meituan, chatgpt, shenmezhidemai, didi, speedtest, youtube, google_youtube_music, x_twitter/grok/grok_bot (unified black base), samsung_expert_raw, nothing_x, resplash, tiktok, google_gemini (old copy kept as google_gemini_old). HSR benghuai_huoche is untouched (pack original); old genshin_impact is KEPT unchanged as an alternate -->

@@ -8,3 +8,5 @@ Later batches: canta (new); samsung_expert_raw nothing_x resplash tiktok chatgpt
 
 `svg_render_check/` is an SVG raster comparison only; those PNGs are not packed.
 Rebuild: scripts/rebuild.sh <orig.apk> icons out.apk  (apktool d -> scripts/apply_icons.py -> apktool b --use-aapt2 -> zipalign -> apksigner). CI runs that same script. See the repo README.
+
+Batch 12: flare (new, iOS AppIcon_white style; flare_yellow = iOS AppIcon_yellow, extra, not mapped), sensor_blocker (new, original design; sensor_blocker_b = white-base extra, not mapped). didi and speedtest replace the pack drawables in place, using the pack's own artwork recoloured to the official palettes (tools/design/recolor_pack.py); youtube and google_youtube_music are redrawn from the official red icons on white. Pack originals are kept as didi_old, speedtest_old, youtube_old and google_youtube_music_old (listed in drawable.xml, not mapped). x_twitter, grok and grok_bot share one black base and glyph tint. didi and speedtest have no SVG source (raster recolour).

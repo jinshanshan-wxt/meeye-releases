@@ -27,16 +27,18 @@ def add(name, svg=None, bg=None, tint=None, stops=None, colored=None, defs='', a
         a=ms.glyph_alpha(svg); img=ms.render2(a,bg,gtint=tint,bg_stops=stops,**kw); gsvg=svg
     icons[name]=dict(img=img,glyph=gsvg,bg=bg,tint=tint,stops=stops,defs=defs)
 
+# One shared black base + glyph tint for the xAI family (X, Grok, Grok Bot), so the three blacks match exactly.
+XAI_BG=('#383a40','#111215'); XAI_TINT='#d0d4db'
 # ---------- 1 Grok ----------
 a=arr('play_ai.x.grok.png'); d,bb=mask_to_path(lum(a)>128)
-add('grok', fit(d,bb,maxdim=104), ('#3d424b','#17191d'), '#cdd5e3')
+add('grok', fit(d,bb,maxdim=104), XAI_BG, XAI_TINT)
 # ---------- 2 Grok Bot ----------
 gb=f'<path fill-rule="evenodd" d="M96,44 A54,54 0 1 1 95.9,44Z {capsule(70,96,82,121,8.5)} {capsule(110,80,125,105,8.5)}"/>'
-add('grok_bot', gb, ('#34373e','#131518'), '#c9cfda')
+add('grok_bot', gb, XAI_BG, XAI_TINT)
 # ---------- 3 X ----------
 xp="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"
 s=100/24
-add('x_twitter', f'<path d="{xp}" transform="translate({96-12*s*0.97:.2f} {96-12*s:.2f}) scale({s*0.97:.4f} {s:.4f})"/>', ('#383a40','#111215'), '#d0d4db')
+add('x_twitter', f'<path d="{xp}" transform="translate({96-12*s*0.97:.2f} {96-12*s:.2f}) scale({s*0.97:.4f} {s:.4f})"/>', XAI_BG, XAI_TINT)
 # ---------- 4 Feiniu (fnOS) ----------
 fn='M190,322 Q190,240 272,240 L640,240 C675,236 705,205 705,172 C705,138 692,108 678,85 C725,112 748,160 748,208 C748,268 710,312 655,314 L265,314 L265,568 Q265,583 280,583 L308,583 Q325,583 325,566 L325,510 Q325,481 354,481 L432,481 L436,455 Q438,382 480,382 L658,382 C610,440 560,458 510,458 L510,515 Q510,552 472,552 L395,552 L395,628 Q395,660 363,660 L250,660 Q190,660 190,590 Z M85,85 C60,112 52,140 57,180 C62,215 100,238 150,240 C130,265 125,290 122,315 C60,312 8,268 8,208 C8,160 40,112 85,85 Z'
 add('feiniu', fit(f'{fn}',(8,85,748,660),maxdim=112,dy=2), ('#5b9cff','#2c6fe8'), '#cfe0ff')
@@ -244,7 +246,90 @@ srg='<linearGradient id="sg" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0
 ssvg,_sd=centred(lambda dx,dy: fit(sd,sbb,maxdim=100,dx=dx,dy=dy).replace('<path ','<path fill="url(#sg)" '), srg)
 add('shenmezhidemai', colored=ssvg, defs=srg, bg=WHITEBG, sh_alpha=0.22)   # v11: white base + official-red 值 (no disc)
 
+# =================== batch 12 (Sensor Blocker original A/B, Flare, DiDi, Speedtest) ===================
+import xml.etree.ElementTree as _ET
+
+def centred_bbox(make, defs='', tgt=(96.0,96.0), it=5):
+    """Geometric centring: glyph bounding box centred exactly (equal L/R and T/B margins)."""
+    dx=dy=0.0
+    for _ in range(it):
+        s=make(dx,dy); a=ms.glyph_layer(s,defs)[1] if defs else ms.glyph_alpha(s)
+        ys,xs=np.where(a>0.5); dx+=tgt[0]-(xs.min()+xs.max()+1)/2; dy+=tgt[1]-(ys.min()+ys.max()+1)/2
+    return make(dx,dy),(dx,dy)
+# ---- Flare: OFFICIAL vector (DimensionDev/Flare ic_launcher_foreground.xml), paths + gradients used verbatim, on white ----
+_A='{http://schemas.android.com/apk/res/android}'
+_fl=_ET.parse(R+'r12/flare_fg.xml')
+_flpaths=[p.get(_A+'pathData') for p in _fl.iter('path')]
+# iOS alternate icons (DimensionDev/Flare appleApp/ios/AppIcon_white / AppIcon_yellow): same flame paths,
+# dark translucent glass flame (near-black at the tip fading lighter toward the base) + thin darker rim.
+def _flare_variant(gid, top, bot):
+    defs=f'<linearGradient id="{gid}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="261"><stop offset="0" stop-color="{top}"/><stop offset="1" stop-color="{bot}"/></linearGradient>'
+    body=''.join(f'<path d="{d}" fill="url(#{gid})" stroke="#000" stroke-opacity="0.35" stroke-width="2"/>' for d in _flpaths)
+    def make(dx,dy,s=116/261):
+        cx,cy=(-6.3+174.6)/2,130.4
+        return f'<g transform="translate({96+dx-cx*s:.3f} {96+dy-cy*s:.3f}) scale({s:.5f})">{body}</g>'
+    svg,_=centred_bbox(make, defs)   # official iOS icon centres the flame's bbox (margins T26/B25 of 256)
+    return svg,defs
+_s,_d=_flare_variant('flw','#151515','#5e5e5e')
+add('flare', colored=_s, defs=_d, bg=WHITEBG, sh_alpha=0.22)
+_s,_d=_flare_variant('fly','#1a180c','#6a6130')
+add('flare_yellow', colored=_s, defs=_d, bg=('#fde86f','#e4cd4b'), sh_alpha=0.22)
+
+# ---- DiDi: current China app icon (App Store 滴滴出行) = orange glyph on white; glyph traced as-is ----
+dd=np.array(Image.open(R+'r12/didi_ios.png').convert('RGB')).astype(float)
+dm=np.clip(((dd.max(-1)-dd.min(-1))-40)/120,0,1)
+ddp,ddb=mask_to_path(dm>0.5,up=1,blur=1.0)
+ddg='<linearGradient id="ddg" gradientUnits="userSpaceOnUse" x1="0" y1="48" x2="0" y2="144"><stop offset="0" stop-color="#ff7417"/><stop offset="1" stop-color="#fe5200"/></linearGradient>'
+ddsvg,_=centred_bbox(lambda dx,dy: fit(ddp,ddb,maxdim=104,dx=dx,dy=dy).replace('<path ','<path fill="url(#ddg)" '), ddg)
+add('didi', colored=ddsvg, defs=ddg, bg=WHITEBG, sh_alpha=0.22)
+
+# ---- Speedtest: official Play icon = white gauge on dark navy (official palette, not the pack's teal) ----
+st=np.array(Image.open(R+'r12/play_org.zwanoo.android.speedtest.png').convert('RGB')).astype(float)
+stp,stb=mask_to_path(st.min(-1)>128,up=2,blur=0.8)
+stsvg,_=centred_bbox(lambda dx,dy: fit(stp,stb,maxdim=112,dx=dx,dy=dy))
+add('speedtest', stsvg, ('#2c2d44','#141526'), '#ffffff')
+
+# ---- Sensor Blocker (com.wusper.sensorblocker): ORIGINAL design (user asked for a redraw). ((•)) sensor waves + diagonal block slash ----
+def _waves():
+    arcs=[]
+    for r in (31,52):
+        for side in (1,-1):
+            a0,a1=math.radians(-42),math.radians(42)
+            x0,y0=96+side*r*math.cos(a0),96+r*math.sin(a0); x1,y1=96+side*r*math.cos(a1),96+r*math.sin(a1)
+            sw=1 if side==1 else 0
+            arcs.append(f'<path d="M{x0:.2f},{y0:.2f} A{r},{r} 0 0 {sw} {x1:.2f},{y1:.2f}" fill="none" stroke-width="11" stroke-linecap="round"/>')
+    return f'<circle cx="96" cy="96" r="12"/>'+''.join(arcs)
+def _band(w):   # polygon of a thick diagonal (top-left -> bottom-right) line, half-width w
+    import math as _m
+    x0,y0,x1,y1=52,52,140,140; nx,ny=w/_m.sqrt(2),-w/_m.sqrt(2)
+    return f'M{x0+nx:.2f},{y0+ny:.2f}L{x1+nx:.2f},{y1+ny:.2f}L{x1-nx:.2f},{y1-ny:.2f}L{x0-nx:.2f},{y0-ny:.2f}Z'
+sbclip=f'<clipPath id="sbc"><path clip-rule="evenodd" d="M-10,-10H202V202H-10Z {_band(13)}"/></clipPath>'
+def _sb(wcol, scol):
+    w=_waves().replace('<circle ',f'<circle fill="{wcol}" ').replace('fill="none" ',f'fill="none" stroke="{wcol}" ')
+    return (f'<g clip-path="url(#sbc)">{w}</g>'
+            f'<path d="M52,52 L140,140" stroke="{scol}" stroke-width="11" stroke-linecap="round" fill="none"/>')
+# A: white glyph on a dark slate squircle (monochrome)
+add('sensor_blocker', colored=_sb('#ffffff','#ffffff'), defs=sbclip, bg=('#3a4654','#161c24'), sh_alpha=0.3)
+# B: dark glyph on white, slash in the same dark (extra, not mapped)
+add('sensor_blocker_b', colored=_sb('#1b2029','#1b2029'), defs=sbclip, bg=WHITEBG, sh_alpha=0.22)
+
+# ---- YouTube / YouTube Music: official Play icons (red #FF0033 element on white), traced as-is incl. the white cut-outs ----
+ytg='<linearGradient id="ytg" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="152"><stop offset="0" stop-color="#ff1f4c"/><stop offset="1" stop-color="#e8002f"/></linearGradient>'
+def _redtrace(f):
+    a=np.array(Image.open(R+'r12/'+f).convert('RGB')).astype(float)
+    m=np.clip((a[...,0]-a[...,1]-60)/120,0,1)     # red element; white triangle / ring become holes
+    return mask_to_path(m>0.5,up=2,blur=0.8)
+_yp,_yb=_redtrace('play_com.google.android.youtube.png')
+ytsvg,_=centred(lambda dx,dy: fit(_yp,_yb,maxdim=118,dx=dx,dy=dy).replace('<path ','<path fill="url(#ytg)" '), ytg)
+add('youtube', colored=ytsvg, defs=ytg, bg=WHITEBG, sh_alpha=0.22)
+_mp,_mb=_redtrace('play_com.google.android.apps.youtube.music.png')
+ymsvg,_=centred(lambda dx,dy: fit(_mp,_mb,maxdim=112,dx=dx,dy=dy).replace('<path ','<path fill="url(#ytg)" '), ytg)
+add('google_youtube_music', colored=ymsvg, defs=ytg, bg=WHITEBG, sh_alpha=0.22)
+
 if __name__=='__main__':
     import os; os.makedirs(OUT,exist_ok=True)
     for n,v in icons.items(): v['img'].save(OUT+n+'.png')
+    # t42u: didi / speedtest = the pack's own artwork recoloured to the official palettes (overrides the traced versions above)
+    import recolor_pack as _rc
+    _rc.didi(R+'r12/pack_didi.png', OUT+'didi.png'); _rc.speedtest(R+'r12/pack_speedtest.png', OUT+'speedtest.png')
     print(list(icons))
