@@ -55,6 +55,7 @@ PNG_MAP = {
     "speedtest": "speedtest",
     "youtube": "youtube",
     "google_youtube_music": "google_youtube_music",
+    "ting_en": "ting_en",
 }
 
 # (label, pattern, replacement). Counts must be non-zero or the upstream XML

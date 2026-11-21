@@ -1,5 +1,5 @@
 <!-- ============================================================
-  Meeye fork – appfilter additions (paste before     <!-- ChatGPT (com.openai.chatgpt/.MainActivity) and 什么值得买 (com.smzdm.client.android: app./welcome./activity.WelComeActivity) are already mapped in the pack (drawables chatgpt / shenmezhidemai), REPLACED in place by this build. The pack originals are kept as chatgpt_old / shenmezhidemai_old (listed in drawable.xml, not mapped) -->
+  Meeye fork – appfilter additions (paste before
 </resources> in BOTH
   assets/appfilter.xml and res/xml/appfilter.xml).
   VERIFIED   = package AND launcher activity confirmed from the app's repo/manifest or an icon-request DB.
@@ -69,3 +69,5 @@
     <item component="ComponentInfo{com.wusper.sensorblocker/com.wusper.sensorblocker.MainActivity}" drawable="sensor_blocker" />
     <!-- DiDi (com.sdu.didi.psnger x4 activities, com.didiglobal.passenger) and Speedtest (org.zwanoo.android.speedtest x3 activities) are already mapped in the pack; drawables didi / speedtest REPLACED in place; pack originals kept as didi_old / speedtest_old (listed, not mapped) -->
     <!-- YouTube (com.google.android.youtube/.app.honeycomb.Shell$HomeActivity) and YouTube Music (com.google.android.apps.youtube.music/.activities.MusicActivity) are already mapped in the pack; drawables youtube / google_youtube_music REPLACED in place; pack originals kept as youtube_old / google_youtube_music_old (listed, not mapped) -->
+    <!-- 每日英语听力 Daily English Listening, Google Play build [VERIFIED from APK 26.10.1 (versionCode 32894): package com.qianyan2.ting.en, only LAUNCHER activity com.eusoft.ting.ui.v2.TabActivityV2]. Not in the pack. Icon = official dial art, unaltered, in the Meeye squircle -->
+    <item component="ComponentInfo{com.qianyan2.ting.en/com.eusoft.ting.ui.v2.TabActivityV2}" drawable="ting_en" />

@@ -52,6 +52,7 @@
 | YouTube | `youtube` | 原位替换：白底官方红色播放键。原来的留作 `youtube_old`，没有绑定组件 |
 | YouTube Music | `google_youtube_music` | 原位替换：白底官方红色唱片。原来的留作 `google_youtube_music_old`，没有绑定组件 |
 | X / Grok / Grok Bot | `x_twitter`、`grok`、`grok_bot` | 三个统一成同一种黑底和同一种图案颜色 |
+| 每日英语听力 | `ting_en` | 新增（Google Play 版 `com.qianyan2.ting.en`，启动 Activity `com.eusoft.ting.ui.v2.TabActivityV2`，已从 APK 核实）。官方表盘图案原样放进 Meeye 圆角底 |
 | 崩坏：星穹铁道 | （不动） | 继续用包内原来的 `benghuai_huoche` |
 
 原神旧图标 `genshin_impact` 还在，只是官方客户端不再指向它。
