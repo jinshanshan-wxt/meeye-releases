@@ -56,6 +56,14 @@ PNG_MAP = {
     "youtube": "youtube",
     "google_youtube_music": "google_youtube_music",
     "ting_en": "ting_en",
+    "ting_en_old": "ting_en_old",
+    "eudic_dictionary": "eudic_dictionary",
+    "giffgaff": "giffgaff",
+    "chuckle": "chuckle",
+    "yibao": "yibao",
+    "yibao_chs": "yibao_chs",
+    "apple_music": "apple_music",
+    "apple_music_new": "apple_music_new",
 }
 
 # (label, pattern, replacement). Counts must be non-zero or the upstream XML
@@ -127,8 +135,8 @@ def main() -> None:
         die(f"missing {old_gemini}; cannot keep the previous Gemini icon")
     shutil.copy(old_gemini, os.path.join(drawable_dir, "google_gemini_old.png"))
 
-    # ChatGPT, 什么值得买, DiDi, Speedtest, YouTube and YouTube Music are replaced
-    # in place; keep the pack originals as unmapped *_old alternates. Copy
+    # ChatGPT, 什么值得买, DiDi, Speedtest, YouTube, YouTube Music, 欧路词典 and
+    # Apple Music are replaced in place; keep the pack originals as unmapped *_old alternates. Copy
     # BEFORE the PNG_MAP loop overwrites them.
     for base in (
         "chatgpt",
@@ -137,6 +145,8 @@ def main() -> None:
         "speedtest",
         "youtube",
         "google_youtube_music",
+        "eudic_dictionary",
+        "apple_music",
     ):
         orig = os.path.join(drawable_dir, base + ".png")
         if not os.path.isfile(orig):

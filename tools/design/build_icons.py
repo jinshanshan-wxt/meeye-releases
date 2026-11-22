@@ -264,7 +264,10 @@ _flpaths=[p.get(_A+'pathData') for p in _fl.iter('path')]
 # dark translucent glass flame (near-black at the tip fading lighter toward the base) + thin darker rim.
 def _flare_variant(gid, top, bot):
     defs=f'<linearGradient id="{gid}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="261"><stop offset="0" stop-color="{top}"/><stop offset="1" stop-color="{bot}"/></linearGradient>'
-    body=''.join(f'<path d="{d}" fill="url(#{gid})" stroke="#000" stroke-opacity="0.35" stroke-width="2"/>' for d in _flpaths)
+    # The rim stroke used to be drawn on every path, so where the flame paths overlap it showed as dark hairlines INSIDE
+    # the flame. Now all rims are drawn first (one layer) and every fill on top, so only the outer silhouette keeps its rim.
+    body=('<g stroke="#000" stroke-opacity="0.35" stroke-width="2" fill="none">'+''.join(f'<path d="{d}"/>' for d in _flpaths)+'</g>'
+          +''.join(f'<path d="{d}" fill="url(#{gid})"/>' for d in _flpaths))
     def make(dx,dy,s=116/261):
         cx,cy=(-6.3+174.6)/2,130.4
         return f'<g transform="translate({96+dx-cx*s:.3f} {96+dy-cy*s:.3f}) scale({s:.5f})">{body}</g>'

@@ -43,7 +43,7 @@
 | v2rayNG | `v2rayng`（包内原版） | 主图标仍是包里原来的白底 V。补上 `com.v2ray.ang` 和 `com.v2ray.ang.fdroid` 的新 Activity `ui.main.MainActivity`，并在图标列表里登记 |
 | v2rayNG 官方 logo | `v2rayng_new` | 备选，官方 logo 形状不变、按包内原版的视觉中心居中，没有绑定组件 |
 | Droid-ify 新版 | `droid_ify_alt` | 备选，包里原来的 `droid_ify` 不动，没有绑定组件 |
-| Flare | `flare` | 新增（`dev.dimension.flare`）。照 iOS 版 AppIcon_white：白底、官方火焰图案 |
+| Flare | `flare` | 新增（`dev.dimension.flare`）。照 iOS 版 AppIcon_white：白底、官方火焰图案（只保留外轮廓描边，内部没有细线） |
 | Flare 黄色 | `flare_yellow` | 备选，照 iOS 版 AppIcon_yellow，没有绑定组件 |
 | 传感屏蔽 Sensor Blocker | `sensor_blocker` | 新增（`com.wusper.sensorblocker`）。重新设计：深色底、白色感应波纹加斜杠 |
 | 传感屏蔽白底版 | `sensor_blocker_b` | 备选，白底深色图案（斜杠同色），没有绑定组件 |
@@ -52,7 +52,16 @@
 | YouTube | `youtube` | 原位替换：白底官方红色播放键。原来的留作 `youtube_old`，没有绑定组件 |
 | YouTube Music | `google_youtube_music` | 原位替换：白底官方红色唱片。原来的留作 `google_youtube_music_old`，没有绑定组件 |
 | X / Grok / Grok Bot | `x_twitter`、`grok`、`grok_bot` | 三个统一成同一种黑底和同一种图案颜色 |
-| 每日英语听力 | `ting_en` | 新增（Google Play 版 `com.qianyan2.ting.en`，启动 Activity `com.eusoft.ting.ui.v2.TabActivityV2`，已从 APK 核实）。官方表盘图案原样放进 Meeye 圆角底 |
+| 每日英语听力 | `ting_en` | 新增（Google Play 版 `com.qianyan2.ting.en`，启动 Activity `com.eusoft.ting.ui.v2.TabActivityV2`，已从 APK 核实）。重新设计：官方蓝底、白色表盘进度环和旋钮。第一版（官方表盘原图）留作 `ting_en_old`，没有绑定组件 |
+| 欧路词典 | `eudic_dictionary` | 原位替换：沿用包里原图（放大镜和 Aa 不变），只把蓝色换成和每日英语听力同一种蓝。原来的留作 `eudic_dictionary_old`，没有绑定组件 |
+| Nrfr（lmh-codes 版） | `nrfr` | 补上 `com.lmhcodes.nrfr/com.github.nrfr.MainActivity`（从 v1.5.7 APK 核实） |
+| DarQ（Rove24 版） | `darq`（包内原版） | 补上 `com.github.rove24.darq/com.kieronquinn.app.darq.ui.activities.DarqActivity`（从 3.1 APK 核实） |
+| giffgaff | `giffgaff` | 新增（`com.giffgaffmobile.controller`）。官方字标原样，深色底 |
+| Chuckle | `chuckle` | 新增（`app.jjyy.chuckle`，含 `Launcher` 别名和 `MainActivity`）。官方小鸟形状不变，奶油底 |
+| 国家医保服务平台 | `yibao` | 新增（`cn.hsa.app/cn.hsa.app.login.ui.SplashActivity`）。CHS 标志加「中国医疗保障」，蓝底 |
+| 国家医保服务平台 CHS 版 | `yibao_chs` | 备选，只有 CHS 标志，没有绑定组件 |
+| Apple Music | `apple_music` | 原位替换：沿用包里原图（音符形状、位置不变），换成新版官方的白底黑音符。原来的粉色版留作 `apple_music_old`，没有绑定组件。补上 7.0.3 的新启动 Activity `com.apple.android.music.common.MainActivity` |
+| Apple Music 新音符 | `apple_music_new` | 备选，白底黑色、用新版官方音符造型，没有绑定组件 |
 | 崩坏：星穹铁道 | （不动） | 继续用包内原来的 `benghuai_huoche` |
 
 原神旧图标 `genshin_impact` 还在，只是官方客户端不再指向它。

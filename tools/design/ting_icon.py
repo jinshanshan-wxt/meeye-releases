@@ -4,7 +4,7 @@ import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 ROOT = os.environ.get("MEEYE_ROOT", os.path.abspath(os.path.join(HERE, "..", "..")))
-# Offline art regeneration only (not used by CI). refs/r13/play_ting.png = official Play listing icon (512px).
+# Offline art regeneration only (not used by CI). Sources live under MEEYE_ROOT (refs/, apk/ + resmap.json); output goes to icons/.
 import numpy as np, meeye_style as ms
 from PIL import Image, ImageDraw, ImageFilter
 SRC=os.path.join(ROOT,'refs','r13','play_ting.png')
@@ -27,4 +27,4 @@ def make(fill=0.84, out=None):
     if out: res.save(out)
     return res
 if __name__=='__main__':
-    make(out=os.path.join(ROOT,'icons','ting_en.png')); print('ok')
+    make(out=os.path.join(ROOT,'icons','ting_en_old.png')); print('ok')
