@@ -64,6 +64,50 @@ PNG_MAP = {
     "yibao_chs": "yibao_chs",
     "apple_music": "apple_music",
     "apple_music_new": "apple_music_new",
+    "apple_music_vector": "apple_music_vector",
+    "apple_music_pink_new": "apple_music_pink_new",
+    "apple_music_red_new": "apple_music_red_new",
+    "stop": "stop",
+    "petkit": "petkit",
+    "samsung_phone": "samsung_phone",
+    "samsung_messaging": "samsung_messaging",
+    "samsung_camera": "samsung_camera",
+    "samsung_calendar": "samsung_calendar",
+    "samsung_calendar_date": "samsung_calendar_date",
+    "samsung_calendar_1": "samsung_calendar_1",
+    "samsung_calendar_2": "samsung_calendar_2",
+    "samsung_calendar_3": "samsung_calendar_3",
+    "samsung_calendar_4": "samsung_calendar_4",
+    "samsung_calendar_5": "samsung_calendar_5",
+    "samsung_calendar_6": "samsung_calendar_6",
+    "samsung_calendar_7": "samsung_calendar_7",
+    "samsung_calendar_8": "samsung_calendar_8",
+    "samsung_calendar_9": "samsung_calendar_9",
+    "samsung_calendar_10": "samsung_calendar_10",
+    "samsung_calendar_11": "samsung_calendar_11",
+    "samsung_calendar_12": "samsung_calendar_12",
+    "samsung_calendar_13": "samsung_calendar_13",
+    "samsung_calendar_14": "samsung_calendar_14",
+    "samsung_calendar_15": "samsung_calendar_15",
+    "samsung_calendar_16": "samsung_calendar_16",
+    "samsung_calendar_17": "samsung_calendar_17",
+    "samsung_calendar_18": "samsung_calendar_18",
+    "samsung_calendar_19": "samsung_calendar_19",
+    "samsung_calendar_20": "samsung_calendar_20",
+    "samsung_calendar_21": "samsung_calendar_21",
+    "samsung_calendar_22": "samsung_calendar_22",
+    "samsung_calendar_23": "samsung_calendar_23",
+    "samsung_calendar_24": "samsung_calendar_24",
+    "samsung_calendar_25": "samsung_calendar_25",
+    "samsung_calendar_26": "samsung_calendar_26",
+    "samsung_calendar_27": "samsung_calendar_27",
+    "samsung_calendar_28": "samsung_calendar_28",
+    "samsung_calendar_29": "samsung_calendar_29",
+    "samsung_calendar_30": "samsung_calendar_30",
+    "samsung_calendar_31": "samsung_calendar_31",
+    "clash_meta": "clash_meta",
+    "clash_meta_purple": "clash_meta_purple",
+    "clash_meta_teal": "clash_meta_teal",
 }
 
 # (label, pattern, replacement). Counts must be non-zero or the upstream XML
@@ -118,8 +162,37 @@ def write_text(path: str, text: str) -> None:
 def snippet_items(path: str) -> str:
     text = re.sub(r"<!--.*?-->", "", read_text(path), flags=re.S)
     return "\n".join(
-        line for line in text.splitlines() if line.strip().startswith("<item")
+        line
+        for line in text.splitlines()
+        if line.strip().startswith(("<item", "<calendar"))
     )
+
+
+# Launchers / theme tools that match by PACKAGE take a package's first row.
+# Google's first row was its Weather activity, so the Google app showed the
+# weather icon. Move the launcher row to the top of the package's rows.
+MOVE_FIRST = (
+    "com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.SearchActivity",
+)
+
+
+def move_first(text: str, rel: str) -> str:
+    for comp in MOVE_FIRST:
+        pkg = comp.split("/")[0]
+        lines = text.split("\n")
+        idx = [i for i, l in enumerate(lines) if "ComponentInfo{" + comp + "}" in l]
+        if not idx:
+            die(f"{rel}: {comp} not found; cannot move it first")
+        first = next(
+            i
+            for i, l in enumerate(lines)
+            if "<item" in l and "ComponentInfo{" + pkg + "/" in l
+        )
+        if idx[0] > first:
+            lines.insert(first, lines.pop(idx[0]))
+            text = "\n".join(lines)
+        print(f"{rel}: {comp} is the first row of {pkg}")
+    return text
 
 
 def main() -> None:
@@ -135,8 +208,8 @@ def main() -> None:
         die(f"missing {old_gemini}; cannot keep the previous Gemini icon")
     shutil.copy(old_gemini, os.path.join(drawable_dir, "google_gemini_old.png"))
 
-    # ChatGPT, 什么值得买, DiDi, Speedtest, YouTube, YouTube Music, 欧路词典 and
-    # Apple Music are replaced in place; keep the pack originals as unmapped *_old alternates. Copy
+    # ChatGPT, 什么值得买, DiDi, Speedtest, YouTube, YouTube Music, 欧路词典,
+    # Apple Music, Samsung Phone/Messages/Camera/Calendar and Clash Meta are replaced in place; keep the pack originals as unmapped *_old alternates. Copy
     # BEFORE the PNG_MAP loop overwrites them.
     for base in (
         "chatgpt",
@@ -147,6 +220,11 @@ def main() -> None:
         "google_youtube_music",
         "eudic_dictionary",
         "apple_music",
+        "samsung_phone",
+        "samsung_messaging",
+        "samsung_camera",
+        "samsung_calendar",
+        "clash_meta",
     ):
         orig = os.path.join(drawable_dir, base + ".png")
         if not os.path.isfile(orig):
@@ -184,6 +262,7 @@ def main() -> None:
         if text.count("</resources>") != 1:
             die(f"{path} should contain exactly one </resources>")
         text = text.replace("</resources>", entries + "\n</resources>")
+        text = move_first(text, rel)
         write_text(path, text)
 
     latest = '<category title="Latest">'

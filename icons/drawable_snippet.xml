@@ -38,9 +38,22 @@
         <item drawable="eudic_dictionary_old" />
         <item drawable="apple_music_old" />
         <item drawable="apple_music_new" />
+        <item drawable="apple_music_vector" />
+        <item drawable="stop" />
+        <item drawable="petkit" />
+        <item drawable="samsung_phone_old" />
+        <item drawable="samsung_messaging_old" />
+        <item drawable="samsung_camera_old" />
+        <item drawable="samsung_calendar_old" />
+        <item drawable="samsung_calendar_date" />
+        <item drawable="clash_meta_old" />
+        <item drawable="clash_meta_purple" />
+        <item drawable="clash_meta_teal" />
+        <item drawable="apple_music_pink_new" />
+        <item drawable="apple_music_red_new" />
         <item drawable="giffgaff" />
         <item drawable="chuckle" />
         <item drawable="yibao" />
         <item drawable="yibao_chs" />
         <item drawable="google_gemini_old" />
-        <!-- replaced in place (same drawable names): disney_plus, meituan, chatgpt, shenmezhidemai, didi, speedtest, youtube, google_youtube_music, apple_music, x_twitter/grok/grok_bot (unified black base), samsung_expert_raw, nothing_x, resplash, tiktok, google_gemini (old copy kept as google_gemini_old). HSR benghuai_huoche is untouched (pack original); old genshin_impact is KEPT unchanged as an alternate -->
+        <!-- replaced in place (same drawable names): disney_plus, meituan, chatgpt, shenmezhidemai, didi, speedtest, youtube, google_youtube_music, apple_music, samsung_phone, samsung_messaging, samsung_camera, samsung_calendar (+_1.._31), clash_meta, x_twitter/grok/grok_bot (unified black base), samsung_expert_raw, nothing_x, resplash, tiktok, google_gemini (old copy kept as google_gemini_old). HSR benghuai_huoche is untouched (pack original); old genshin_impact is KEPT unchanged as an alternate -->
