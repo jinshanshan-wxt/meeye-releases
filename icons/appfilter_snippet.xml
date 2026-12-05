@@ -98,3 +98,17 @@
     <!-- Samsung Phone / Messages / Camera / Calendar: already mapped in the pack (DialtactsActivity, ConversationComposer, Camera, calendar MainActivity); drawables REPLACED in place with One UI 8 style; originals kept as samsung_phone_old / samsung_messaging_old / samsung_camera_old / samsung_calendar_old. samsung_calendar (static) is a generic no-date calendar (Theme Park cannot change dates): t71u: follows the user's reference - flat red header with two white binder holes + month dot grid (today red); dated 1..31 + _date share the header with a big date number; the dated static is kept as samsung_calendar_date (extra); samsung_calendar_1..31 replaced in place (dynamic date set). The pack's <calendar> tag only covered the old com.android.calendar.AllInOneActivity; add the current launcher activity -->
     <calendar component="ComponentInfo{com.samsung.android.calendar/com.samsung.android.app.calendar.activity.MainActivity}" prefix="samsung_calendar_" />
     <!-- Google app: the build moves the SearchActivity row above the two Weather rows so package-matching launchers / theme tools pick "google", not "google_weather_activity" -->
+
+    <!-- NotebookLM [Play / APK listings: package com.google.android.apps.labs.language.tailwind; analyzers report MainActivityDev as the main activity; also map MainActivity as a fallback]. Not in the pack. -->
+    <item component="ComponentInfo{com.google.android.apps.labs.language.tailwind/com.google.android.apps.labs.language.tailwind.MainActivityDev}" drawable="notebooklm" />
+    <item component="ComponentInfo{com.google.android.apps.labs.language.tailwind/com.google.android.apps.labs.language.tailwind.MainActivity}" drawable="notebooklm" />
+    <!-- Google Meet: existing tachyon rows stay in the pack; apply_icons re-points MainActivity from google_duo to google_meet so the launcher shows the new Meet icon. -->
+
+    <!-- batch 16 remappoints (applied in apply_icons.py, not new rows):
+         t87u/t89u/t104u/t105u/t107u/t108u: Notes, Device Care, My Files, Contacts, Galaxy Store, Internet (browser), Settings, Clock, and Google Translate fully reverted (pack originals, no _old).
+         Settings stays on stock_settings_alt_2 (no new Settings drawable, no MOVE_FIRST). Clock and Translate stay on pack originals.
+         AppCake stays on samsung_galaxy_apps (pack original).
+         com.didi.echo stays on uber_old.
+         In-place drawable replacements that remain: Samsung gallery/reminder/gear/pay/members, uber only. -->
+    <!-- Pixel NFC-UID [VERIFIED from APKPure XAPK 2.0.1 (versionCode 27): package net.recid.nfc_uid, only LAUNCHER net.recid.nfc_uid.MainActivity]. Play: https://play.google.com/store/apps/details?id=net.recid.nfc_uid -->
+    <item component="ComponentInfo{net.recid.nfc_uid/net.recid.nfc_uid.MainActivity}" drawable="nfc_uid" />

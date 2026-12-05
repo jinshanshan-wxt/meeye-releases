@@ -56,4 +56,28 @@
         <item drawable="yibao" />
         <item drawable="yibao_chs" />
         <item drawable="google_gemini_old" />
-        <!-- replaced in place (same drawable names): disney_plus, meituan, chatgpt, shenmezhidemai, didi, speedtest, youtube, google_youtube_music, apple_music, samsung_phone, samsung_messaging, samsung_camera, samsung_calendar (+_1.._31), clash_meta, x_twitter/grok/grok_bot (unified black base), samsung_expert_raw, nothing_x, resplash, tiktok, google_gemini (old copy kept as google_gemini_old). HSR benghuai_huoche is untouched (pack original); old genshin_impact is KEPT unchanged as an alternate -->
+        <!-- replaced in place (same drawable names): disney_plus, meituan, chatgpt, shenmezhidemai, didi, speedtest, youtube, google_youtube_music, apple_music, samsung_phone, samsung_messaging, samsung_camera, samsung_calendar (+_1.._31), clash_meta, x_twitter/grok (unified black base), samsung_expert_raw, nothing_x, resplash, tiktok, google_gemini (old copy kept as google_gemini_old). HSR benghuai_huoche is untouched (pack original); old genshin_impact is KEPT unchanged as an alternate -->
+        <item drawable="notebooklm" />
+        <item drawable="google_gmail_old" />
+        <item drawable="google_gmail_alt_4_old" />
+        <item drawable="google_calendar_old" />
+        <item drawable="google_calendar_bg_old" />
+        <item drawable="google_drive_old" />
+        <item drawable="google_docs_old" />
+        <item drawable="google_sheets_old" />
+        <item drawable="google_slides_old" />
+        <item drawable="google_meet_old" />
+        <item drawable="google_chat_old" />
+        <item drawable="google_keep_old" />
+        <item drawable="google_tasks_old" />
+        <item drawable="google_maps_old" />
+        <item drawable="google_home_old" />
+        <item drawable="google_voice_old" />
+        <!-- batch 16 Samsung: t87u/t89u/t104u/t105u/t107u/t108u: Notes, Device Care, My Files, Contacts, Galaxy Store, Internet (browser), Settings, Clock, and Google Translate fully reverted — pack originals, no *_old. Settings stays stock_settings_alt_2 (no new Settings drawable). In-place replacements that remain keep pack originals as *_old. -->
+        <item drawable="samsung_gallery_old" />
+        <item drawable="samsung_reminder_old" />
+        <item drawable="samsung_gear_old" />
+        <item drawable="samsung_pay_old" />
+        <item drawable="samsung_members_old" />
+        <item drawable="uber_old" />
+        <item drawable="nfc_uid" />
