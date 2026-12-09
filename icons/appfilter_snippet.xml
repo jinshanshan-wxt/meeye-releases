@@ -1,0 +1,114 @@
+<!-- ============================================================
+  Meeye fork – appfilter additions (paste before
+</resources> in BOTH
+  assets/appfilter.xml and res/xml/appfilter.xml).
+  VERIFIED   = package AND launcher activity confirmed from the app's repo/manifest or an icon-request DB.
+  UNVERIFIED = package confirmed (Play/Mi/app-store listing) but launcher activity is a best guess.
+               Check on-device with:
+               adb shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER <package>
+  ============================================================ -->
+
+    <!-- Grok (xAI) [VERIFIED: iconpusher] -->
+    <item component="ComponentInfo{ai.x.grok/ai.x.grok.main.GrokActivity}" drawable="grok" />
+    <!-- Grok Bot [package verified on Play; activity UNVERIFIED] -->
+    <item component="ComponentInfo{ai.x.grok.bot/ai.x.grok.bot.MainActivity}" drawable="grok_bot" />
+    <!-- X (replaces blue-bird "twitter" for the official app) [VERIFIED: already in pack]
+         NOTE: the existing lines for com.twitter.android must be re-pointed from drawable="twitter" to "x_twitter"
+         (the build script does this automatically). Lines for reference: -->
+    <item component="ComponentInfo{com.twitter.android/com.twitter.android.StartActivity}" drawable="x_twitter" />
+    <item component="ComponentInfo{com.twitter.android/com.twitter.app.main.MainActivity}" drawable="x_twitter" />
+    <!-- 飞牛 fnOS [package verified: Mi Store/AppChina; activity UNVERIFIED] -->
+    <item component="ComponentInfo{com.trim.app/com.trim.app.MainActivity}" drawable="feiniu" />
+    <!-- Philips Sonicare [package verified on Play; activity UNVERIFIED] -->
+    <item component="ComponentInfo{com.philips.cdp.ohc.tuscany/com.philips.cdp.ohc.tuscany.MainActivity}" drawable="philips_sonicare" />
+    <!-- Termius [VERIFIED: apk20 / apk.now / iconpusher]. The pack's existing SplashScreenActivity entry already
+         pointed at drawable "termius" but that drawable did not exist; MainActivity (current launcher) was not mapped. -->
+    <item component="ComponentInfo{com.server.auditor.ssh.client/com.server.auditor.ssh.client.navigation.MainActivity}" drawable="termius" />
+    <item component="ComponentInfo{com.server.auditor.ssh.client/com.server.auditor.ssh.client.navigation.SplashScreenActivity}" drawable="termius" />
+    <!-- PiliNara [VERIFIED: android/app/build.gradle.kts + AndroidManifest; ".dev"/".debug" suffix builds differ] -->
+    <item component="ComponentInfo{com.example.pilinara/com.example.pilinara.MainActivity}" drawable="pilinara" />
+    <item component="ComponentInfo{com.example.pilinara.dev/com.example.pilinara.MainActivity}" drawable="pilinara" />
+    <!-- Venera [VERIFIED: repo build.gradle + manifest] -->
+    <item component="ComponentInfo{com.github.wgh136.venera/com.github.wgh136.venera.MainActivity}" drawable="venera" />
+    <!-- 雹 Hail [VERIFIED: repo build.gradle.kts + manifest] -->
+    <item component="ComponentInfo{com.aistra.hail/com.aistra.hail.ui.main.MainActivity}" drawable="hail" />
+    <!-- HSR: reverted to the pack's original benghuai_huoche (train); nothing added here -->
+    <!-- 原神: com.miHoYo.Yuanshen (CN) and com.miHoYo.GenshinImpact (global) are re-pointed by the build from genshin_impact to the NEW genshin_a (door of light); genshin_b / genshin_c are extra options; old genshin_impact stays as an alternate -->
+    <!-- SenPlayer Android closed beta [package com.wuziqi.SenPlayer from a third-party APK listing (same id as the iOS bundle); launcher activity UNKNOWN] -->
+    <item component="ComponentInfo{com.wuziqi.SenPlayer/com.wuziqi.SenPlayer.MainActivity}" drawable="senplayer" />
+    <!-- Disney+: com.disney.disneyplus -> drawable "disney_plus" already mapped; the build REPLACES that drawable -->
+    <!-- bilibili 白色图标国际版 (Google Play id com.bilibili.app.in; NOT com.bstar.intl which is the blue "Bstation" robot) -->
+    <item component="ComponentInfo{com.bilibili.app.in/tv.danmaku.bili.MainActivityV2}" drawable="bilibili_white" />
+    <item component="ComponentInfo{com.bilibili.app.in/tv.danmaku.bili.ui.splash.SplashActivity}" drawable="bilibili_white" />
+    <!-- Nrfr [VERIFIED: Ackites/Nrfr] -->
+    <item component="ComponentInfo{com.github.nrfr/com.github.nrfr.MainActivity}" drawable="nrfr" />
+    <!-- Eskimo eSIM [package verified on Play; activity UNVERIFIED] -->
+    <item component="ComponentInfo{travel.eskimo.esim/travel.eskimo.esim.MainActivity}" drawable="eskimo" />
+    <!-- Game Booster+ (renamed Good Lock plugin) [VERIFIED: Galaxy Store listing com.samsung.android.game.honeyplayplus; launcher activity .ui.LaunchActivity per apk.now/APKMirror metadata] -->
+    <item component="ComponentInfo{com.samsung.android.game.honeyplayplus/com.samsung.android.game.honeyplayplus.ui.LaunchActivity}" drawable="samsung_game_booster_plus" />
+    <!-- older Good Lock build (gameboosterplus) kept mapped to the same drawable -->
+    <item component="ComponentInfo{com.samsung.android.game.gameboosterplus/com.samsung.android.game.gameboosterplus.ui.MainActivity}" drawable="samsung_game_booster_plus" />
+    <!-- Samsung Game Plugins host app (com.samsung.android.game.gamelab) [VERIFIED: iconpusher] -->
+    <item component="ComponentInfo{com.samsung.android.game.gamelab/com.samsung.android.game.gamelab.ui.StartActivity}" drawable="samsung_game_booster_plus" />
+    <!-- Meituan 美团: com.sankuai.meituan entries (MainActivity / Welcome / PreloadedWelcome) are already mapped to drawable "meituan"; the build REPLACES that drawable with a white-wordmark-on-warm-yellow Meeye version; the official black-on-yellow look is kept as extra drawable meituan_alt (no component mapped) -->
+    <!-- Gemini: com.google.android.apps.bard/...shellapp.BardEntryPointActivity [VERIFIED: iconpusher + already in pack, the only Gemini component in the pack] stays mapped to drawable "google_gemini", which the build REPLACES with the current multicolor-sparkle icon; the old purple/blue one is kept as google_gemini_old (no component mapped) -->
+    <!-- DeepSeek [VERIFIED: iconpusher]. Main = white bg / blue whale (original design); deepseek_alt = inverted blue bg / white whale, extra option, no component mapped -->
+    <item component="ComponentInfo{com.deepseek.chat/com.deepseek.chat.MainActivity}" drawable="deepseek" />
+    <!-- Canta (Shizuku app uninstaller) [VERIFIED: samolego/Canta androidApp manifest: applicationId io.github.samolego.canta, launcher .MainActivity] -->
+    <item component="ComponentInfo{io.github.samolego.canta/io.github.samolego.canta.MainActivity}" drawable="canta" />
+    <!-- Nothing X (com.nothing.smartcenter): newer launcher activity [VERIFIED: iconpusher]; the older WelcomeActivity entries are already in the pack (nothing_x / nothing_ear) -->
+    <item component="ComponentInfo{com.nothing.smartcenter/com.nothing.smartcenter.host.MainActivity}" drawable="nothing_x" />
+    <!-- v2rayNG [VERIFIED: 2dust/v2rayNG master manifest]: current launcher is .ui.main.MainActivity (the pack only had the old .ui.MainActivity). Play and GitHub builds share applicationId com.v2ray.ang; the F-Droid flavor is com.v2ray.ang.fdroid. All map to the pack's ORIGINAL v2rayng drawable. v2rayng_new = extra option, not mapped -->
+    <item component="ComponentInfo{com.v2ray.ang/com.v2ray.ang.ui.main.MainActivity}" drawable="v2rayng" />
+    <item component="ComponentInfo{com.v2ray.ang.fdroid/com.v2ray.ang.ui.main.MainActivity}" drawable="v2rayng" />
+    <!-- Already mapped in the pack, drawable REPLACED in place by this build: samsung_expert_raw (com.samsung.android.app.galaxyraw/.GalaxyRaw), resplash (com.b_lam.resplash/.ui.main.MainActivity), tiktok (+ the build re-points com.zhiliaoapp.musically and com.ss.android.ugc.trill from the old "douyin" drawable to tiktok; Douyin com.ss.android.ugc.aweme keeps douyin). Droid-ify keeps the pack's original droid_ify; droid_ify_alt = extra option, not mapped -->
+    <!-- ChatGPT (com.openai.chatgpt/.MainActivity) and 什么值得买 (com.smzdm.client.android: app./welcome./activity.WelComeActivity) are already mapped in the pack (drawables chatgpt / shenmezhidemai); drawables REPLACED in place. The pack originals are kept as chatgpt_old / shenmezhidemai_old (listed in drawable.xml, not mapped) -->
+    <!-- Flare [VERIFIED: DimensionDev/Flare app/build.gradle.kts applicationId dev.dimension.flare; manifest launcher dev.dimension.flare.MainActivity]; not in the pack. Icon = iOS AppIcon_white (main); flare_yellow = iOS AppIcon_yellow (extra, not mapped) -->
+    <item component="ComponentInfo{dev.dimension.flare/dev.dimension.flare.MainActivity}" drawable="flare" />
+    <!-- 传感屏蔽 Sensor Blocker [VERIFIED: wusui1325-dotcom/sensor-blocker app/build.gradle applicationId com.wusper.sensorblocker; manifest launcher .MainActivity]; original design, sensor_blocker_b = extra option (not mapped) -->
+    <item component="ComponentInfo{com.wusper.sensorblocker/com.wusper.sensorblocker.MainActivity}" drawable="sensor_blocker" />
+    <!-- DiDi (com.sdu.didi.psnger x4 activities, com.didiglobal.passenger) and Speedtest (org.zwanoo.android.speedtest x3 activities) are already mapped in the pack; drawables didi / speedtest REPLACED in place; pack originals kept as didi_old / speedtest_old (listed, not mapped) -->
+    <!-- YouTube (com.google.android.youtube/.app.honeycomb.Shell$HomeActivity) and YouTube Music (com.google.android.apps.youtube.music/.activities.MusicActivity) are already mapped in the pack; drawables youtube / google_youtube_music REPLACED in place; pack originals kept as youtube_old / google_youtube_music_old (listed, not mapped) -->
+    <!-- 每日英语听力 Daily English Listening, Google Play build [VERIFIED from APK 26.10.1 (versionCode 32894): package com.qianyan2.ting.en, only LAUNCHER activity com.eusoft.ting.ui.v2.TabActivityV2]. Not in the pack. Icon = official dial art, unaltered, in the Meeye squircle -->
+    <item component="ComponentInfo{com.qianyan2.ting.en/com.eusoft.ting.ui.v2.TabActivityV2}" drawable="ting_en" />
+    <!-- ting_en = redesigned vector dial on the official blue (v2); the first, official-art version is kept as ting_en_old (listed, not mapped). 欧路词典 eudic_dictionary (com.eusoft.eudic, com.qianyan.eudic) is already mapped in the pack; drawable REPLACED in place, recoloured to the same blue as ting_en; pack original kept as eudic_dictionary_old (listed, not mapped) -->
+    <!-- Nrfr, lmh-codes fork [VERIFIED from release APK v1.5.7 (versionCode 35): package com.lmhcodes.nrfr, only LAUNCHER com.github.nrfr.MainActivity]. Same nrfr drawable as the Ackites build (com.github.nrfr) -->
+    <item component="ComponentInfo{com.lmhcodes.nrfr/com.github.nrfr.MainActivity}" drawable="nrfr" />
+    <!-- DarQ, Rove24 fork [VERIFIED from release APK 3.1 (versionCode 31): package com.github.rove24.darq, only LAUNCHER com.kieronquinn.app.darq.ui.activities.DarqActivity]. Pack's own darq drawable (pack maps only the original com.kieronquinn.app.darq) -->
+    <item component="ComponentInfo{com.github.rove24.darq/com.kieronquinn.app.darq.ui.activities.DarqActivity}" drawable="darq" />
+    <!-- giffgaff [VERIFIED from APK 21.0.1 (versionCode 924): package com.giffgaffmobile.controller, only LAUNCHER com.giffgaffmobile.controller.MainActivity]. Not in the pack. Official wordmark path from the app's adaptive-icon foreground -->
+    <item component="ComponentInfo{com.giffgaffmobile.controller/com.giffgaffmobile.controller.MainActivity}" drawable="giffgaff" />
+    <!-- Chuckle for Twitter/X [VERIFIED from APK 1.1.2 (versionCode 164): package app.jjyy.chuckle; LAUNCHER is activity-alias app.jjyy.chuckle.Launcher -> app.jjyy.chuckle.module.main.MainActivity]. Not in the pack. -->
+    <item component="ComponentInfo{app.jjyy.chuckle/app.jjyy.chuckle.Launcher}" drawable="twitter" />
+    <item component="ComponentInfo{app.jjyy.chuckle/app.jjyy.chuckle.module.main.MainActivity}" drawable="twitter" />
+    <!-- 国家医保服务平台 [VERIFIED from APK 1.3.30.8100 (versionCode 169): package cn.hsa.app, only LAUNCHER cn.hsa.app.login.ui.SplashActivity]. Not in the pack. yibao_chs = CHS-only extra (not mapped). 交管12123 is already in the pack (a_12123, com.tmri.app.main TmriNewActivity = current launcher) - unchanged -->
+    <item component="ComponentInfo{cn.hsa.app/cn.hsa.app.login.ui.SplashActivity}" drawable="yibao" />
+    <!-- Apple Music [VERIFIED from APK 7.0.3 (versionCode 1626): LAUNCHER is now com.apple.android.music.common.MainActivity; the pack only maps the old onboarding SplashActivity]. apple_music = pack art recoloured to the new black-on-white look by soft per-pixel colour unmixing (pack shape/shading/anti-aliasing kept, no re-trace), in place; pack original kept as apple_music_old; extras (not mapped): apple_music_vector (traced b/w), apple_music_new (new official note), apple_music_pink_new, apple_music_red_new -->
+    <item component="ComponentInfo{com.apple.android.music/com.apple.android.music.common.MainActivity}" drawable="apple_music" />
+    <!-- Stop [VERIFIED: burakgon/stop app/build.gradle.kts applicationId io.github.burakgon.stop; manifest LAUNCHER .ui.MainActivity]. Not in the pack. Official octagon-with-bar glyph on its red gradient -->
+    <item component="ComponentInfo{io.github.burakgon.stop/io.github.burakgon.stop.ui.MainActivity}" drawable="stop" />
+    <!-- AppOpsNext [VERIFIED: 1zumiii/AppOpsNext app/build.gradle.kts applicationId dev.izumi.appopsnext; manifest LAUNCHER .MainActivity]. Reuses the pack's own App Ops icon (app_ops), no new drawable -->
+    <item component="ComponentInfo{dev.izumi.appopsnext/dev.izumi.appopsnext.MainActivity}" drawable="app_ops" />
+    <!-- PETKIT overseas [VERIFIED from APK 14.0.1 (versionCode 14000001): package com.petkit.oversea, only LAUNCHER com.petkit.android.activities.registe.SplashActivity]. Old white-base icon (black dog head). The CN app com.petkit.android keeps the pack's xiaopeichongwu -->
+    <item component="ComponentInfo{com.petkit.oversea/com.petkit.android.activities.registe.SplashActivity}" drawable="petkit" />
+    <!-- Clash Meta for Android [VERIFIED: MetaCubeX/ClashMetaForAndroid applicationId com.github.metacubex.clash + flavor suffix .meta / .alpha; LAUNCHER is activity-alias com.github.kr328.clash.MainActivityAlias]. clash_meta = the pack's Clash cat recoloured (Meta orange), replaced in place; the pack's old clash_meta kept as clash_meta_old; clash_meta_purple / clash_meta_teal = extras -->
+    <item component="ComponentInfo{com.github.metacubex.clash.meta/com.github.kr328.clash.MainActivityAlias}" drawable="clash" />
+    <item component="ComponentInfo{com.github.metacubex.clash.alpha/com.github.kr328.clash.MainActivityAlias}" drawable="clash" />
+    <item component="ComponentInfo{com.github.metacubex.clash.alpha/com.github.kr328.clash.MainActivity}" drawable="clash" />
+    <!-- Samsung Phone / Messages / Camera / Calendar: already mapped in the pack (DialtactsActivity, ConversationComposer, Camera, calendar MainActivity); drawables REPLACED in place with One UI 8 style; originals kept as samsung_phone_old / samsung_messaging_old / samsung_camera_old / samsung_calendar_old. samsung_calendar (static) is a generic no-date calendar (Theme Park cannot change dates): t71u: follows the user's reference - flat red header with two white binder holes + month dot grid (today red); dated 1..31 + _date share the header with a big date number; the dated static is kept as samsung_calendar_date (extra); samsung_calendar_1..31 replaced in place (dynamic date set). The pack's <calendar> tag only covered the old com.android.calendar.AllInOneActivity; add the current launcher activity -->
+    <calendar component="ComponentInfo{com.samsung.android.calendar/com.samsung.android.app.calendar.activity.MainActivity}" prefix="samsung_calendar_" />
+    <!-- Google app: the build moves the SearchActivity row above the two Weather rows so package-matching launchers / theme tools pick "google", not "google_weather_activity" -->
+
+    <!-- NotebookLM [Play / APK listings: package com.google.android.apps.labs.language.tailwind; analyzers report MainActivityDev as the main activity; also map MainActivity as a fallback]. Not in the pack. -->
+    <item component="ComponentInfo{com.google.android.apps.labs.language.tailwind/com.google.android.apps.labs.language.tailwind.MainActivityDev}" drawable="notebooklm" />
+    <item component="ComponentInfo{com.google.android.apps.labs.language.tailwind/com.google.android.apps.labs.language.tailwind.MainActivity}" drawable="notebooklm" />
+    <!-- Google Meet: existing tachyon rows stay in the pack; apply_icons re-points MainActivity from google_duo to google_meet so the launcher shows the new Meet icon. -->
+
+    <!-- batch 16 remappoints (applied in apply_icons.py, not new rows):
+         t87u/t89u/t104u/t105u/t107u/t108u: Notes, Device Care, My Files, Contacts, Galaxy Store, Internet (browser), Settings, Clock, and Google Translate fully reverted (pack originals, no _old).
+         Settings stays on stock_settings_alt_2 (no new Settings drawable, no MOVE_FIRST). Clock and Translate stay on pack originals.
+         AppCake stays on samsung_galaxy_apps (pack original).
+         com.didi.echo stays on uber_old.
+         In-place drawable replacements that remain: Samsung gallery/reminder/gear/pay/members, uber only. -->
+    <!-- Pixel NFC-UID [VERIFIED from APKPure XAPK 2.0.1 (versionCode 27): package net.recid.nfc_uid, only LAUNCHER net.recid.nfc_uid.MainActivity]. Play: https://play.google.com/store/apps/details?id=net.recid.nfc_uid -->
+    <item component="ComponentInfo{net.recid.nfc_uid/net.recid.nfc_uid.MainActivity}" drawable="nfc_uid" />
